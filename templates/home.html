@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuizApp – Test Your Knowledge</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+<nav>
+  <div class="inner">
+    <span class="brand">⚡ QuizApp</span>
+    <div class="links">
+      <a href="{{ url_for('login') }}">Login</a>
+      <a href="{{ url_for('register') }}">Register</a>
+    </div>
+  </div>
+</nav>
+
+<section class="hero container">
+  <div>
+    <h1>Challenge Your Mind</h1>
+    <p>Take interactive quizzes, get instant scores, and track your learning progress.</p>
+    <div class="actions">
+      <a href="{{ url_for('register') }}" class="btn btn-primary">Get Started Free</a>
+      <a href="{{ url_for('login') }}"    class="btn btn-outline">Sign In</a>
+    </div>
+
+    <div class="features">
+      <div class="feature-card">
+        <div class="icon">📝</div>
+        <h3>Multiple Topics</h3>
+        <p>Quizzes across web, programming, and more</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon">⚡</div>
+        <h3>Instant Results</h3>
+        <p>See your score the moment you submit</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon">🔐</div>
+        <h3>Secure Accounts</h3>
+        <p>Your progress is saved and protected</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon">🛠️</div>
+        <h3>Admin Panel</h3>
+        <p>Full control to add, edit, delete questions</p>
+      </div>
+    </div>
+  </div>
+</section>
+</body>
+</html>

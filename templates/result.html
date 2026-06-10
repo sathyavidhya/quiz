@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Result – QuizApp</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+<nav>
+  <div class="inner">
+    <a href="{{ url_for('home') }}" class="brand">⚡ QuizApp</a>
+    <div class="links">
+      <a href="{{ url_for('logout') }}">Logout</a>
+    </div>
+  </div>
+</nav>
+
+<div class="result-wrap">
+  <div class="score-circle" id="score-circle">
+    <div class="score-circle-inner">
+      <span class="num" id="score-num">–</span>
+      <span class="lbl">Your score</span>
+    </div>
+  </div>
+
+  <h2 id="result-title">Quiz Complete!</h2>
+  <p  id="result-msg">Great effort. Keep practicing!</p>
+
+  <div style="display:flex; gap:14px; justify-content:center; flex-wrap:wrap;">
+    <a href="{{ url_for('quiz') }}"  class="btn btn-primary">Retake Quiz</a>
+    <a href="{{ url_for('home') }}"  class="btn btn-outline">Home</a>
+  </div>
+</div>
+
+<script>
+  const data  = JSON.parse(sessionStorage.getItem('quizResult') || '{"score":0,"total":0}');
+  const pct   = data.total ? Math.round((data.score / data.total) * 100) : 0;
+
+  document.getElementById('score-num').textContent = `${data.score}/${data.total}`;
+
+  // Animate conic-gradient
+  const circle = document.getElementById('score-circle');
+  let current = 0;
+  const target = pct;
+  const step = () => {
+    if (current < target) {
+      current++;
+      circle.style.setProperty('--pct', current + '%');
+      requestAnimationFrame(step);
+    }
+  };
+  setTimeout(() => requestAnimationFrame(step), 300);
+
+  // Message based on score
+  const titles = ['Keep Practicing!', 'Good Effort!', 'Well Done!', 'Excellent!', '🏆 Perfect Score!'];
+  const msgs   = [
+    'Review the topics and try again.',
+    'You\'re getting there. Practice more!',
+    'Solid performance. Room to grow!',
+    'Almost perfect. Very impressive!',
+    'You got every question right!'
+  ];
+  const tier = pct === 100 ? 4 : pct >= 80 ? 3 : pct >= 60 ? 2 : pct >= 40 ? 1 : 0;
+  document.getElementById('result-title').textContent = titles[tier];
+  document.getElementById('result-msg').textContent   = msgs[tier];
+</script>
+</body>
+</html>
